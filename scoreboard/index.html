@@ -24,7 +24,7 @@
   --cloth:#14658a; --cloth-hi:#1f7ea8; --cloth-lo:#0b4461; --cushion:#0e5273;
 }
 [data-cloth=gruen]{--cloth:#176b46;--cloth-hi:#21875a;--cloth-lo:#0c452c;--cushion:#115638}
-[data-cloth=schiefer]{--cloth:#41494f;--cloth-hi:#566067;--cloth-lo:#282e32;--cushion:#343b40}
+[data-cloth=me]{--cloth:#2d2d2c;--cloth-hi:#434241;--cloth-lo:#1b1b1b;--cushion:#111;--ivory:#e6e1d8;--yellow:#63c132}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--rail);overscroll-behavior:none}
 body{position:fixed;top:0;right:0;bottom:0;left:0;font-family:"Barlow Condensed","DIN Condensed","Avenir Next Condensed",sans-serif;font-weight:600;color:var(--ivory);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font-size:calc(var(--u)*2.4)}
@@ -145,16 +145,28 @@ button.pocket:disabled{color:#5c6266}
 .card td:nth-child(3){font-weight:700;white-space:nowrap}
 #toast{position:absolute;left:50%;bottom:calc(var(--u)*21.8);transform:translateX(-50%);z-index:20;background:var(--rail);color:var(--ivory);padding:calc(var(--u)*1.2) calc(var(--u)*2.6);border-radius:calc(var(--u)*.9);font-size:calc(var(--u)*3);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 #toast.show{opacity:1}
+/* ME-Logo: Tuchdruck, Plaketten auf der Bande, Startbild */
+.print{position:absolute;left:50%;top:50%;width:calc(var(--u)*62);height:calc(var(--u)*43.4);transform:translate(-50%,-50%);fill:var(--ivory);opacity:.07;pointer-events:none}
+.sp .print{top:36%;width:calc(var(--u)*56);height:calc(var(--u)*39)}
+.plate{position:absolute;bottom:calc(var(--u)*.75);width:calc(var(--u)*5.7);height:calc(var(--u)*4);z-index:1}
+.plate.l{left:29%;transform:translateX(-50%)}.plate.r{left:71%;transform:translateX(-50%)}
+#splash{position:absolute;top:0;right:0;bottom:0;left:0;z-index:30;background:radial-gradient(circle at 50% 45%,#3a3a39,#232322 60%,#151515);display:flex;align-items:center;justify-content:center;pointer-events:none;animation:bye .35s 1.1s ease-in forwards}
+#splash svg{width:calc(var(--u)*52);height:calc(var(--u)*36.4)}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.swatches svg{width:74%;height:auto;margin:auto}
 @media (prefers-reduced-motion:reduce){.score.tick{animation:none}#toast,.sights i{transition:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <radialGradient id="gl" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".22" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
-<clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath></defs></svg>
+<clipPath id="bc"><circle cx="50" cy="50" r="48"/></clipPath>
+<linearGradient id="met" gradientUnits="userSpaceOnUse" x1="0" y1="285" x2="0" y2="670"><stop offset="0" stop-color="#e4e0d9"/><stop offset=".22" stop-color="#b5afa7"/><stop offset=".5" stop-color="#8f8982"/><stop offset=".52" stop-color="#c2bcb4"/><stop offset=".8" stop-color="#a39d96"/><stop offset="1" stop-color="#77726c"/></linearGradient>
+<symbol id="me" viewBox="170 275 715 500"><path d="M179 285 H258 C290 285 318 312 341 340 L436 455 L440.4 460.3 L445 455 L518 372 C560 324 600 286 656 286 H875 C868 322 842 350 810 350 H656 C618 350 589 382 564 410 L437.5 553.7 L293 380 C280 368 266 355 256 348 Q244 340 244 354 V615 C244 640 258 656 272 669.5 C225 673 179 655 179 604 Z"/><path d="M624 423 H843 C836 458 812 483 778 483 H624 Q613.5 483 613.5 493 V582 C613.5 598 624 607.5 640 607.5 H845.5 C842 638 812 669 772 669 H638 C590 669 550 630 550 582 V492 C550 452 584 423 624 423 Z"/></symbol><symbol id="arc" viewBox="170 275 715 500"><path d="M602 734 Q692 760 776 700 Q690 772 602 734 Z"/></symbol></defs></svg>
 
 <main id="table" hidden>
   <div class="rail"></div>
+  <svg class="plate l" viewBox="0 0 715 500" aria-hidden="true"><use href="#me" fill="url(#met)"/><use href="#arc" fill="#63c132"/></svg><svg class="plate r" viewBox="0 0 715 500" aria-hidden="true"><use href="#me" fill="url(#met)"/><use href="#arc" fill="#63c132"/></svg>
   <div class="sights a" id="sa"></div><div class="sights b" id="sb"></div>
   <div class="pocket tl"></div><div class="pocket tr"></div>
   <button class="pocket tc" id="menu" aria-label="Menü"></button>
@@ -162,6 +174,7 @@ button.pocket:disabled{color:#5c6266}
   <button class="pocket br" id="m1" aria-label="Rechts ein Spiel abziehen">−1</button>
   <button class="pocket bc" id="undo" aria-label="Rückgängig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.5 8.5 8 13"/><path d="M4 8.5h10a6 6 0 0 1 0 12H9"/></svg></button>
   <div class="cloth">
+    <svg class="print" viewBox="0 0 715 500" aria-hidden="true"><use href="#me"/><use href="#arc" class="arc"/></svg>
     <div class="halves" id="halves"></div>
     <div class="dock" id="dock">
       <p id="docklab"></p>
@@ -189,6 +202,7 @@ button.pocket:disabled{color:#5c6266}
 </div></section>
 <div id="veil" class="veil" hidden><div class="card" id="card" role="dialog" aria-modal="true"></div></div>
 <div id="toast" role="status"></div>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 715 500"><use href="#me" fill="url(#met)"/><use href="#arc" fill="#63c132"/></svg></div>
 <script>
 (function(){
 'use strict';
@@ -207,10 +221,10 @@ function pocketSvg(){return '<svg viewBox="0 0 100 100" aria-hidden="true"><circ
 var GAMES={'8':{t:'8-Ball',b:ball(8)},'9':{t:'9-Ball',b:ball(9)},'10':{t:'10-Ball',b:ball(10)},'14':{t:'14/1',b:ball(15,'14/1')}};
 
 /* ---------- Zustand ---------- */
-var cfg={game:'9',names:['Spieler 1','Spieler 2'],mode:'two',race:{r:[7,7],s:[100,100]},hc:false,br:'alt',cloth:'blau'};
+var cfg={game:'9',names:['Spieler 1','Spieler 2'],mode:'two',race:{r:[7,7],s:[100,100]},hc:false,br:'alt',cloth:'me',look:2};
 var S=null,hist=[],log=[],drawnScore=[null,null],lastTap=0,toastT;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cfg:cfg,S:S,hist:hist.slice(-120),log:log}))}catch(e){}}
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d){cfg=d.cfg||cfg;S=d.S;hist=d.hist||[];log=d.log||[]}}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d){cfg=d.cfg||cfg;S=d.S;hist=d.hist||[];log=d.log||[]}if(cfg.look!==2){cfg.look=2;cfg.cloth='me'}}catch(e){}}
 function snap(){hist.push(JSON.stringify(S));if(hist.length>120)hist.shift()}
 function toast(t){$('toast').textContent=t;$('toast').className='show';clearTimeout(toastT);toastT=setTimeout(function(){$('toast').className=''},2200)}
 
@@ -358,7 +372,7 @@ function drawSetup(){
   $('brbox').style.visibility=sp||solo?'hidden':'';
   seg($('br'),[['alt','Im Wechsel'],['win','Gewinner']],cfg.br,function(v){cfg.br=v});
   seg($('hc'),[[false,'Keine'],[true,'Je Spieler']],cfg.hc,function(v){cfg.hc=v;if(v){cfg.race.r[1]=cfg.race.r[0];cfg.race.s[1]=cfg.race.s[0]}});
-  $('sw').innerHTML=[['blau','#1f7ea8','Blau'],['gruen','#21875a','Grün'],['schiefer','#566067','Schiefer']].map(function(c){return '<button data-t="'+c[0]+'" aria-label="'+c[2]+'" aria-pressed="'+(c[0]===cfg.cloth)+'" style="background:'+c[1]+'"></button>'}).join('');
+  $('sw').innerHTML=[['me','#2d2d2c','ME-Design'],['blau','#1f7ea8','Blau'],['gruen','#21875a','Grün']].map(function(c){return '<button data-t="'+c[0]+'" aria-label="'+c[2]+'" aria-pressed="'+(c[0]===cfg.cloth)+'" style="background:'+c[1]+'">'+(c[0]==='me'?'<svg viewBox="0 0 715 500" aria-hidden="true"><use href="#me" fill="#d9d5ce"/><use href="#arc" fill="#63c132"/></svg>':'')+'</button>'}).join('');
   $('cont').style.visibility=S&&S.over===null?'':'hidden';
 }
 function setup(){$('toast').className='';$('table').hidden=true;$('setup').hidden=false;drawSetup()}
