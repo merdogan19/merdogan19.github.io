@@ -1,0 +1,1 @@
+{"name": "Billard Scoreboard", "short_name": "Scoreboard", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#17191b", "theme_color": "#17191b", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
