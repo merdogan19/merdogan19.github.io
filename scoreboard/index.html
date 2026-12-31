@@ -155,6 +155,10 @@ button.pocket:disabled{color:#5c6266}
 @keyframes bye{to{opacity:0;visibility:hidden}}
 .swatches svg{width:74%;height:auto;margin:auto}
 @media (prefers-reduced-motion:reduce){.score.tick{animation:none}#toast,.sights i{transition:none}}
+/* iPhone im Hochformat: Spielflaeche endet vor Statusleiste und Home-Indikator. */
+@media (orientation:portrait){
+  body{height:auto;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)}
+}
 </style>
 </head>
 <body>
