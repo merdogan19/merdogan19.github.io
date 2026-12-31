@@ -1,0 +1,30 @@
+{
+ "name": "Cashrzn",
+ "short_name": "Cashrzn",
+ "description": "Einnahmen und Ausgaben im Blick. Daten bleiben auf dem Gerät.",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#083766",
+ "theme_color": "#083766",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
