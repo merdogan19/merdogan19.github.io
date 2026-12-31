@@ -159,6 +159,12 @@ button.pocket:disabled{color:#5c6266}
 @media (orientation:portrait){
   body{height:auto;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px)}
 }
+/* iPhone PWA: Abstand zur iOS-Statusleisten-Unschärfe; unteren doppelten Abstand vermeiden. */
+@media (orientation:portrait) and (max-width:600px) and (display-mode:standalone){
+  @supports (-webkit-touch-callout:none){
+    body{top:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),24px));bottom:0}
+  }
+}
 </style>
 </head>
 <body>
